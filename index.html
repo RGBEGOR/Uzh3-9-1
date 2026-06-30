@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Государственное управление в эпоху Шейбанидов</title>
+  <link rel="shortcut icon" href="img/ico.png" type="images/png">
+
+  <style>
+    :root{
+      --bg:#0f1b2b;
+      --card:#13243a;
+      --text:#eaf0f8;
+      --muted:#b7c3d6;
+      --gold:#d4af37;
+      --shadow:0 8px 22px rgba(0,0,0,.35);
+      --line: rgba(212,175,55,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      margin:0; padding:0;
+      background:url('./img/BG.png') no-repeat center/cover fixed;
+      background-color:var(--bg);
+      color:var(--text);
+    }
+    header{
+      background-color:var(--bg);
+      color:#fff;
+      padding:20px; text-align:center; margin-bottom:20px;
+      border-bottom:1px solid var(--line);
+    }
+    header img{ width:65px; margin-right:10px; vertical-align:middle; }
+    header h1{ display:inline-block; font-size:24px; margin:0; }
+
+    .container{
+      padding:20px; max-width:900px; margin:0 auto;
+      background:var(--card); border-radius:10px; box-shadow:var(--shadow);
+      animation:slideIn 1s ease-in-out;
+      border:1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(6px);
+    }
+    p{ font-size:18px; color:var(--text); line-height:1.55; }
+    h2{ color:#fff; margin-top:20px; font-size:25px; position:relative; }
+    h2::after{
+      content:""; display:block; height:3px; width:84px; margin-top:8px;
+      background:linear-gradient(90deg, transparent, var(--gold), transparent);
+      border-radius:999px;
+    }
+    .image-container{ text-align:center; margin:20px 0; }
+    .image-container img{
+      max-width:100%; height:auto; border-radius:10px;
+      transition:transform .3s ease, box-shadow .3s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .image-container img:hover{ transform:scale(1.04); box-shadow:0 14px 28px rgba(0,0,0,.45); }
+    .caption{ margin-top:10px; font-size:14px; color:var(--muted); }
+    .fade-in{ animation:fadeIn 2s ease-in-out; }
+    @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+    @keyframes slideIn{ from{ transform:translateY(50px); opacity:0 } to{ transform:translateY(0); opacity:1 } }
+
+    .mark{
+      position:relative;
+      display:inline;
+      padding:0 .2em;
+      border-radius:8px;
+      cursor:help;
+      background:rgba(212,175,55,.08);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.22);
+      transition:filter .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .mark:hover{
+      filter:brightness(1.08);
+      background:rgba(212,175,55,.12);
+      box-shadow: inset 0 0 0 1px rgba(212,175,55,.35);
+    }
+    .term-popover{
+      position:fixed;
+      z-index:9999;
+      width:min(420px, calc(100vw - 28px));
+      background:rgba(10,18,30,.92);
+      border:1px solid rgba(212,175,55,.45);
+      box-shadow:0 18px 50px rgba(0,0,0,.55);
+      border-radius:12px;
+      padding:12px 12px 10px;
+      backdrop-filter: blur(10px);
+      display:none;
+      transform: translateY(6px);
+      opacity:0;
+      transition:opacity .14s ease, transform .14s ease;
+    }
+    .term-popover.show{ display:block; opacity:1; transform: translateY(0); }
+    .term-popover .t-title{
+      font-weight:800;
+      color:#fff;
+      font-size:15px;
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .term-popover .t-badge{
+      font-size:12px;
+      color:var(--gold);
+      border:1px solid rgba(212,175,55,.35);
+      padding:2px 8px;
+      border-radius:999px;
+      background:rgba(212,175,55,.08);
+      white-space:nowrap;
+    }
+    .term-popover .t-desc{ margin:0; font-size:14px; line-height:1.35; color:rgba(234,240,248,.92); }
+    .term-popover .t-hint{
+      margin-top:8px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:8px;
+    }
+
+    .key-points{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:10px;
+      margin:14px 0 4px;
+    }
+    .key-point{
+      padding:11px 12px;
+      border-radius:11px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(15,27,43,.25);
+      color:rgba(234,240,248,.94);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .key-point b{ color:var(--gold); }
+    .role-grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:10px;
+      margin-top:12px;
+    }
+    .role-card{
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(212,175,55,.18);
+      background:rgba(15,27,43,.25);
+      min-height:96px;
+    }
+    .role-card b{ color:#fff; display:block; margin-bottom:6px; }
+    .role-card span{ color:rgba(234,240,248,.88); font-size:14px; line-height:1.35; }
+
+    .mini-timeline{
+      margin-top:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.35);
+      box-shadow:0 10px 26px rgba(0,0,0,.25);
+    }
+    .mini-timeline .tl-row{
+      display:grid;
+      grid-template-columns: 120px 14px 1fr;
+      gap:12px;
+      align-items:start;
+      padding:8px 0;
+    }
+    .mini-timeline .tl-row + .tl-row{ border-top:1px solid rgba(255,255,255,.06); }
+    .mini-timeline .tl-year{ font-weight:800; color:#fff; font-size:14px; letter-spacing:.3px; opacity:.95; }
+    .mini-timeline .tl-dot{
+      width:10px; height:10px;
+      border-radius:999px;
+      margin-top:3px;
+      background:var(--gold);
+      box-shadow:0 0 0 4px rgba(212,175,55,.14);
+      position:relative;
+    }
+    .mini-timeline .tl-dot::after{
+      content:"";
+      position:absolute;
+      left:50%; top:12px;
+      transform:translateX(-50%);
+      width:2px; height:calc(100% + 12px);
+      background:linear-gradient(to bottom, rgba(212,175,55,.55), rgba(212,175,55,0));
+      opacity:.7;
+    }
+    .mini-timeline .tl-row:last-child .tl-dot::after{ display:none; }
+    .mini-timeline .tl-text{ color:rgba(234,240,248,.92); font-size:14px; line-height:1.35; }
+    .mini-timeline .tl-text strong{ color:#fff; }
+    .mini-timeline .tl-note{
+      margin-top:10px;
+      font-size:12px;
+      color:rgba(183,195,214,.9);
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:10px;
+    }
+
+    .cause-chain{
+      display:flex;
+      align-items:stretch;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .cause-step{
+      flex:1 1 140px;
+      padding:11px;
+      text-align:center;
+      border-radius:11px;
+      border:1px solid rgba(255,255,255,.09);
+      background:rgba(15,27,43,.30);
+      color:rgba(234,240,248,.94);
+      font-size:14px;
+      line-height:1.35;
+    }
+    .cause-arrow{ align-self:center; color:var(--gold); font-size:22px; font-weight:800; }
+
+    .glossary-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:12px;
+      margin-top:14px;
+    }
+    .glossary-card{
+      position:relative;
+      overflow:hidden;
+      padding:14px;
+      border-radius:12px;
+      border:1px solid rgba(212,175,55,.22);
+      background:rgba(15,27,43,.28);
+      box-shadow:0 8px 20px rgba(0,0,0,.18);
+      transition:transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .glossary-card:hover{ transform:translateY(-2px); border-color:rgba(212,175,55,.42); background:rgba(15,27,43,.42); }
+    .glossary-card::before{
+      content:"";
+      position:absolute;
+      left:0; top:0; bottom:0;
+      width:3px;
+      background:linear-gradient(to bottom, var(--gold), rgba(212,175,55,.12));
+    }
+    .glossary-term{ margin:0 0 6px; color:#fff; font-size:16px; font-weight:800; letter-spacing:.15px; }
+    .glossary-def{ margin:0; color:rgba(234,240,248,.90); font-size:14px; line-height:1.42; }
+
+    .check{
+      margin-top:14px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:14px;
+      background:rgba(15,27,43,.28);
+    }
+    .prac-item{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:12px;
+      padding:12px;
+      background:rgba(15,27,43,.22);
+    }
+    .prac-q{ color:#fff; margin-bottom:10px; }
+    .prac-row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .prac-select{
+      flex:1;
+      min-width:240px;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(10,18,30,.55);
+      color:var(--text);
+      outline:none;
+    }
+    .prac-select:focus{ border-color: rgba(212,175,55,.45); box-shadow:0 0 0 4px rgba(212,175,55,.12); }
+    .prac-badge{
+      min-width:52px;
+      text-align:center;
+      font-size:12px;
+      font-weight:800;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:rgba(234,240,248,.92);
+      user-select:none;
+      white-space:nowrap;
+    }
+    .prac-hint{ margin-top:8px; font-size:12px; color:rgba(183,195,214,.9); }
+    .prac-ok .prac-badge{ border-color: rgba(46, 213, 115, .45); background: rgba(46, 213, 115, .12); }
+    .prac-bad .prac-badge{ border-color: rgba(255, 71, 87, .45); background: rgba(255, 71, 87, .12); }
+    .prac-actions{ margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .prac-btn{
+      border:1px solid rgba(212,175,55,.35);
+      background:rgba(212,175,55,.10);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      transition:transform .12s ease, filter .12s ease, background .12s ease;
+    }
+    .prac-btn:hover{ filter:brightness(1.06); transform:translateY(-1px); }
+    .prac-btn.ghost{ background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12); color:rgba(234,240,248,.92); }
+    .defs{
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:rgba(234,240,248,.92);
+      font-size:14px;
+      line-height:1.45;
+    }
+    .defs b{ color:#fff; }
+
+    footer{
+      position:relative;
+      padding:14px 14px;
+      background-color:var(--bg);
+      color:#fff;
+      margin-top:20px;
+      border-top:1px solid var(--line);
+    }
+    .footer-inner{
+      max-width:900px;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+    .footer-text{ text-align:center; font-size:14px; color:rgba(234,240,248,.92); }
+
+    @media (max-width: 740px){
+      header h1{ display:block; font-size:21px; margin-top:8px; }
+      p{ font-size:17px; }
+      .mini-timeline .tl-row{ grid-template-columns: 96px 14px 1fr; }
+      .prac-select{ width:100%; min-width:unset; }
+      .prac-badge{ width:100%; }
+      .key-points, .glossary-grid, .role-grid{ grid-template-columns:1fr; }
+      .cause-arrow{ width:100%; text-align:center; transform:rotate(90deg); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="./img/LOGO.png" alt="Логотип" title="Логотип">
+    <h1>Государственное управление в эпоху Шейбанидов</h1>
+  </header>
+
+  <div class="container">
+
+    <section>
+      <h2>Введение в тему</h2>
+      <p>
+        Сегодня мы изучаем, как была устроена власть в государстве <span class="mark" data-title="Шейбаниды" data-desc="Династия, правившая в Мавераннахре в XVI веке и создавшая Бухарское ханство.">Шейбанидов</span>.
+        Мы увидим, какие должности существовали при дворе <span class="mark" data-title="Хан" data-desc="Верховный правитель государства Шейбанидов, возглавлявший систему управления.">хана</span>, почему важную роль играл <span class="mark" data-title="Даргох" data-desc="Высший орган государственного управления при Шейбанидах, связанный с ханским двором и центральной властью.">даргох</span> и как эта система соединяла традиции оседлого и полукочевого общества.
+      </p>
+      <p>
+        Главное в теме — не просто запомнить названия должностей. Нужно понять механизм: кто отдавал распоряжения, кто собирал налоги, кто судил, кто охранял дворец и кто отвечал за связь между правителем и наследниками.
+      </p>
+      <div class="key-points">
+        <div class="key-point"><b>Власть:</b> хан и даргох стояли в центре управления.</div>
+        <div class="key-point"><b>Традиции:</b> система опиралась на опыт Темуридов и степные обычаи.</div>
+        <div class="key-point"><b>Должности:</b> чиновники отвечали за политику, финансы, суд, двор и армию.</div>
+        <div class="key-point"><b>Итог:</b> управление работало как сложный механизм, где каждый винтик был с титулом.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Особенность управления</h2>
+      <p>
+        Система управления Шейбанидов не возникла с нуля. Она опиралась на опыт прежних государств, особенно Темуридов, но при этом сохраняла элементы степного мира.
+        Поэтому рядом существовали дворцовые службы, военная знать и религиозные авторитеты.
+      </p>
+      <p>
+        Старый <span class="mark" data-title="Диван" data-desc="Орган управления, который ранее играл важную роль, но при Шейбанидах постепенно утратил прежнее значение, так как часть его обязанностей перешла к службам даргоха.">диван</span> постепенно терял прежнее значение, а часть управленческих функций переходила к службам <span class="mark" data-title="Даргох" data-desc="Высший орган государственного управления при Шейбанидах, связанный с ханским двором и центральной властью.">даргоха</span>.
+        Так ханский двор становился не только местом приёмов, но и центром реальной власти.
+      </p>
+      <div class="image-container fade-in">
+        <img src="./img/K1.png" alt="Ханский двор Шейбанидов" title="Ханский двор Шейбанидов">
+        <div class="caption">Ханский двор как центр управления</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Хан, даргох и белый войлок</h2>
+      <p>
+        Высшим органом управления считался <span class="mark" data-title="Даргох" data-desc="Высший орган государственного управления при Шейбанидах, связанный с ханским двором и центральной властью.">даргох</span>. Во главе государства стоял <span class="mark" data-title="Хан" data-desc="Верховный правитель государства Шейбанидов, возглавлявший систему управления.">хан</span>.
+        Его власть подтверждалась особым обрядом: будущего правителя поднимали на <span class="mark" data-title="Белый войлок" data-desc="Символический предмет обряда возведения правителя на престол: будущего хана поднимали на белом войлоке представители знати, эмиры и улемы.">белом войлоке</span>.
+      </p>
+      <p>
+        В обряде участвовали представители рода хана, знатные эмиры и <span class="mark" data-title="Шейх-уль-ислам" data-desc="Высокопоставленный религиозный деятель, игравший важную роль в общественной и правовой жизни.">улемы</span>.
+        Это показывало: власть правителя должна была быть признана не только родом, но и знатью, и религиозными авторитетами.
+      </p>
+      <div class="image-container fade-in">
+        <img src="./img/K2.png" alt="Обряд белого войлока" title="Обряд белого войлока">
+        <div class="caption">Обряд белого войлока — символ признания власти хана</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Престолонаследие</h2>
+      <p>
+        Сначала власть у Шейбанидов передавалась не от отца к сыну, а старшему представителю рода. Позже, при <span class="mark" data-title="Абдулла-хан II" data-desc="Правитель Шейбанидов, при котором укрепилось централизованное управление и развилось военное искусство.">Абдулла-хане II</span>, стала формироваться традиция наследования от отца к сыну.
+      </p>
+      <p>
+        Наследника называли <span class="mark" data-title="Навваб / кальга / младший хан" data-desc="Наследник престола или второй по значению представитель правящей династии.">наввабом, кальгой или младшим ханом</span>. При Абдулла-хане II важной областью наследника был <span class="mark" data-title="Балх" data-desc="Область, которая при Абдулла-хане II передавалась в управление наследнику престола.">Балх</span>.
+        Это помогало готовить будущего правителя к управлению — такая политическая «стажировка», только без резюме и собеседования.
+      </p>
+    </section>
+
+    <section>
+      <h2>Дворцовый порядок и иерархия</h2>
+      <p>
+        На приёмах при хане каждый чиновник занимал строго определённое место. Всё зависело от ранга: кто-то сидел ближе к хану, кто-то дальше, справа или слева. Часть сановников сидела, остальные стояли.
+      </p>
+      <p>
+        Даже рассадка была политикой. Ближе к хану — выше статус. Дальше от хана — статус скромнее. Власть любила порядок, и таблички с местами ей бы точно понравились.
+      </p>
+      <div class="key-points">
+        <div class="key-point"><b>Ранг:</b> определял место человека при дворе.</div>
+        <div class="key-point"><b>Близость к хану:</b> показывала политический вес сановника.</div>
+        <div class="key-point"><b>Иерархия:</b> помогала закреплять порядок внутри элиты.</div>
+        <div class="key-point"><b>Церемониал:</b> превращал власть в видимый символ.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Главные должности даргоха</h2>
+      <p>
+        Одной из важнейших должностей был <span class="mark" data-title="Накиб" data-desc="Один из самых важных сановников даргоха, ближайший доверенный советник хана по внутренней, внешней и военной политике.">накиб</span> — ближайший советник хана по внутренней, внешней и военной политике.
+        <span class="mark" data-title="Аталык" data-desc="Сановник, отвечавший за воспитание наследников престола; обычно эту должность занимали старейшие эмиры.">Аталык</span> отвечал за воспитание наследников престола. <span class="mark" data-title="Парваначи" data-desc="Должностное лицо, передававшее указы и распоряжения хана исполнителям; во время войны мог командовать войсками.">Парваначи</span> передавал указы хана исполнителям, а во время войны мог командовать войсками.
+      </p>
+      <div class="role-grid">
+        <div class="role-card"><b>Накиб</b><span>Советник хана по внутренним, внешним и военным делам.</span></div>
+        <div class="role-card"><b>Аталык</b><span>Воспитатель наследников, обычно из числа старейших эмиров.</span></div>
+        <div class="role-card"><b>Парваначи</b><span>Передавал ханские указы и мог командовать войском.</span></div>
+      </div>
+      <div class="image-container fade-in">
+        <img src="./img/K3.png" alt="Сановники даргоха" title="Сановники даргоха">
+        <div class="caption">Должности даргоха: советники, воспитатели, исполнители указов</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Жалобы, послы и связь с наследниками</h2>
+      <p>
+        <span class="mark" data-title="Додхох" data-desc="Сановник, отвечавший за приём жалоб и прошений населения, соблюдение справедливости, а также приём и проводы послов.">Додхох</span> занимался жалобами и прошениями населения, следил за справедливостью и участвовал в дипломатических церемониях.
+        <span class="mark" data-title="Кукельдаш" data-desc="Приближённый к хану сановник, связанный с правящей династией особыми личными отношениями.">Кукельдаш</span> был одним из самых приближённых к хану людей.
+      </p>
+      <p>
+        <span class="mark" data-title="Ханский ясаул" data-desc="Должностное лицо, обеспечивавшее связь между верховным правителем и наследниками престола.">Ханский ясаул</span> обеспечивал связь между верховным правителем и наследниками престола.
+        В такой системе информация была почти такой же важной, как войско: приказ не дошёл — управление сразу начинает хромать.
+      </p>
+    </section>
+
+    <section>
+      <h2>Финансы, земли и государственное хозяйство</h2>
+      <p>
+        Финансы и земли контролировались через специальные службы. <span class="mark" data-title="Дивани саркори хоса" data-desc="Специальный орган, контролировавший государственные земли, имущество правящей династии, налоги и финансы.">Дивани саркори хоса</span> ведал государственными землями, имуществом правящей династии, налогами и финансами.
+      </p>
+      <p>
+        <span class="mark" data-title="Диванбеги" data-desc="Главный визирь, отвечавший за важные государственные дела, финансы, налоги, землю, водные ресурсы и назначения на должности.">Диванбеги</span> был главным визирем. Он отвечал за важные государственные дела: финансы, налоги, землю, водные ресурсы и назначения на должности.
+        Проще говоря, если хан был вершиной власти, то диванбеги следил, чтобы государственная машина не ехала без колёс.
+      </p>
+      <div class="key-points">
+        <div class="key-point"><b>Земля:</b> основа богатства и власти.</div>
+        <div class="key-point"><b>Налоги:</b> источник содержания двора и армии.</div>
+        <div class="key-point"><b>Вода:</b> важнейший ресурс для земледелия.</div>
+        <div class="key-point"><b>Назначения:</b> инструмент контроля над чиновниками.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Суд и религия</h2>
+      <p>
+        В обществе большую роль играли религиозные и судебные должности. <span class="mark" data-title="Шейх-уль-ислам" data-desc="Высокопоставленный религиозный деятель, игравший важную роль в общественной и правовой жизни.">Шейх-уль-ислам</span>, <span class="mark" data-title="Муфтий" data-desc="Религиозно-правовой авторитет, дававший заключения по вопросам шариата.">муфтий</span> и <span class="mark" data-title="Кази" data-desc="Судья, действовавший на основе норм шариата.">кази</span> следили за порядком на основе <span class="mark" data-title="Шариат" data-desc="Система религиозно-правовых норм ислама, на основе которых действовали судьи и религиозные авторитеты.">шариата</span>.
+      </p>
+      <p>
+        Главный судья Бухары назывался <span class="mark" data-title="Кази-калян" data-desc="Главный судья столицы Бухары, которому подчинялись кази провинций.">кази-калян</span>, а в войске существовал <span class="mark" data-title="Кази-аскар" data-desc="Военный судья.">кази-аскар</span> — военный судья.
+        За общественным порядком и соблюдением норм поведения следил <span class="mark" data-title="Мухтасиб" data-desc="Должностное лицо, следившее за общественным порядком и соблюдением норм поведения.">мухтасиб</span>.
+      </p>
+      <div class="role-grid">
+        <div class="role-card"><b>Кази</b><span>Судья, действующий на основе норм шариата.</span></div>
+        <div class="role-card"><b>Кази-калян</b><span>Главный судья Бухары, которому подчинялись провинциальные судьи.</span></div>
+        <div class="role-card"><b>Кази-аскар</b><span>Военный судья в войске.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Дворцовые службы</h2>
+      <p>
+        Помимо главных сановников, при дворе действовало много специальных должностей. <span class="mark" data-title="Эшик-агабаши" data-desc="Чиновник, отвечавший за безопасность дворца, порядок и учёт прибывающих и убывающих.">Эшик-агабаши</span> отвечал за безопасность дворца и порядок.
+        <span class="mark" data-title="Мушриф" data-desc="Чиновник, занимавшийся учётом пожалованных одежд, военного снаряжения и налоговых записей.">Мушриф</span> занимался учётом пожалованных одежд, снаряжения и налоговых записей.
+      </p>
+      <p>
+        <span class="mark" data-title="Миршаб" data-desc="Начальник ночного дозора.">Миршаб</span> был начальником ночного дозора, <span class="mark" data-title="Мирахур" data-desc="Должностное лицо, отвечавшее за содержание ханских лошадей.">мирахур</span> отвечал за ханских лошадей, <span class="mark" data-title="Шигаул" data-desc="Чиновник, занимавшийся приёмом иностранных послов.">шигаул</span> занимался приёмом иностранных послов.
+        <span class="mark" data-title="Кушбеги" data-desc="Должностное лицо, связанное с охотничьим оружием, снаряжением, птицами и собаками хана.">Кушбеги</span> ведал охотничьим снаряжением, птицами и собаками хана.
+      </p>
+      <p>
+        <span class="mark" data-title="Дастурхончи" data-desc="Дворцовый служащий, отвечавший за подготовку трапез и сервировку блюд.">Дастурхончи</span> отвечал за трапезы, <span class="mark" data-title="Мунши" data-desc="Писарь, занимавшийся составлением официальных документов.">мунши</span> составлял официальные документы, <span class="mark" data-title="Мухрдор" data-desc="Хранитель государственной печати.">мухрдор</span> хранил государственную печать, а <span class="mark" data-title="Хазиначи" data-desc="Казначей, отвечавший за хранение казны.">хазиначи</span> отвечал за казну.
+      </p>
+    </section>
+
+    <section>
+      <h2>Армия при Абдулла-хане II</h2>
+      <p>
+        При <span class="mark" data-title="Абдулла-хан II" data-desc="Правитель Шейбанидов, при котором укрепилось централизованное управление и развилось военное искусство.">Абдулла-хане II</span> военное искусство значительно развилось. Войско состояло из конных и пеших частей, применяло копья, сабли, осадные средства, огнемётчиков, мушкеты и пушки.
+      </p>
+      <p>
+        Армия была важной частью управления: без войска хан не мог защищать власть, удерживать территории и подчинять непокорных правителей.
+      </p>
+      <div class="image-container fade-in">
+        <img src="./img/K4.png" alt="Войско Шейбанидов" title="Войско Шейбанидов">
+        <div class="caption">Войско Шейбанидов: конница, пехота и огнестрельное оружие</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Итоги</h2>
+      <p>
+        Управление Шейбанидов было сложной системой, где двор, религия, финансы и армия работали как единый механизм.
+        Главную роль играли <span class="mark" data-title="Хан" data-desc="Верховный правитель государства Шейбанидов, возглавлявший систему управления.">хан</span> и <span class="mark" data-title="Даргох" data-desc="Высший орган государственного управления при Шейбанидах, связанный с ханским двором и центральной властью.">даргох</span>, но без чиновников, судей, казначеев, писарей и военных эта система не могла бы действовать.
+      </p>
+      <p>
+        Подводя итог нашей темы, важно запомнить: власть Шейбанидов держалась не только на силе хана, но и на разветвлённой системе должностей. Чем сложнее государство, тем больше ему нужны порядок, учёт и люди, которые знают, за что отвечают.
+      </p>
+      <div class="cause-chain" aria-label="Схема управления">
+        <div class="cause-step">Хан и даргох</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Дворцовые должности</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Финансы и земли</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Суд и религия</div><div class="cause-arrow">→</div>
+        <div class="cause-step">Армия и порядок</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Мини-таймлайн</h2>
+      <div class="mini-timeline" aria-label="Мини-таймлайн ключевых событий">
+        <div class="tl-row"><div class="tl-year">XVI век</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Шейбаниды:</strong> формирование системы управления в Мавераннахре.</div></div>
+        <div class="tl-row"><div class="tl-year">Ранний этап</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Престолонаследие:</strong> власть передаётся старшему представителю рода.</div></div>
+        <div class="tl-row"><div class="tl-year">Абдулла-хан II</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Наследование:</strong> усиливается традиция передачи власти от отца к сыну; Балх связан с наследником.</div></div>
+        <div class="tl-row"><div class="tl-year">Вторая половина XVI века</div><div class="tl-dot" aria-hidden="true"></div><div class="tl-text"><strong>Армия:</strong> развиваются военное искусство, конные и пешие части, мушкеты и пушки.</div></div>
+        <div class="tl-note">Золотые выделения — термины и должности. Наведите на них или нажмите на телефоне.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Словарь должностей и понятий</h2>
+      <div class="glossary-grid">
+        <article class="glossary-card"><h3 class="glossary-term">Шейбаниды</h3><p class="glossary-def">Династия, правившая в Мавераннахре в XVI веке и создавшая Бухарское ханство.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Хан</h3><p class="glossary-def">Верховный правитель государства Шейбанидов, возглавлявший систему управления.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Даргох</h3><p class="glossary-def">Высший орган государственного управления при Шейбанидах, связанный с ханским двором и центральной властью.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Диван</h3><p class="glossary-def">Орган управления, который ранее играл важную роль, но при Шейбанидах постепенно утратил прежнее значение, так как часть его обязанностей перешла к службам даргоха.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Белый войлок</h3><p class="glossary-def">Символический предмет обряда возведения правителя на престол: будущего хана поднимали на белом войлоке представители знати, эмиры и улемы.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Навваб / кальга / младший хан</h3><p class="glossary-def">Наследник престола или второй по значению представитель правящей династии.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Балх</h3><p class="glossary-def">Область, которая при Абдулла-хане II передавалась в управление наследнику престола.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Накиб</h3><p class="glossary-def">Один из самых важных сановников даргоха, ближайший доверенный советник хана по внутренней, внешней и военной политике.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Аталык</h3><p class="glossary-def">Сановник, отвечавший за воспитание наследников престола; обычно эту должность занимали старейшие эмиры.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Парваначи</h3><p class="glossary-def">Должностное лицо, передававшее указы и распоряжения хана исполнителям; во время войны мог командовать войсками.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Додхох</h3><p class="glossary-def">Сановник, отвечавший за приём жалоб и прошений населения, соблюдение справедливости, а также приём и проводы послов.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Кукельдаш</h3><p class="glossary-def">Приближённый к хану сановник, связанный с правящей династией особыми личными отношениями.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Дивани саркори хоса</h3><p class="glossary-def">Специальный орган, контролировавший государственные земли, имущество правящей династии, налоги и финансы.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Диванбеги</h3><p class="glossary-def">Главный визирь, отвечавший за важные государственные дела, финансы, налоги, землю, водные ресурсы и назначения на должности.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Ханский ясаул</h3><p class="glossary-def">Должностное лицо, обеспечивавшее связь между верховным правителем и наследниками престола.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Эшик-агабаши</h3><p class="glossary-def">Чиновник, отвечавший за безопасность дворца, порядок и учёт прибывающих и убывающих.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Мушриф</h3><p class="glossary-def">Чиновник, занимавшийся учётом пожалованных одежд, военного снаряжения и налоговых записей.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Миршаб</h3><p class="glossary-def">Начальник ночного дозора.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Мирахур</h3><p class="glossary-def">Должностное лицо, отвечавшее за содержание ханских лошадей.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Шигаул</h3><p class="glossary-def">Чиновник, занимавшийся приёмом иностранных послов.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Кушбеги</h3><p class="glossary-def">Должностное лицо, связанное с охотничьим оружием, снаряжением, птицами и собаками хана.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Дастурхончи</h3><p class="glossary-def">Дворцовый служащий, отвечавший за подготовку трапез и сервировку блюд.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Мунши</h3><p class="glossary-def">Писарь, занимавшийся составлением официальных документов.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Мухрдор</h3><p class="glossary-def">Хранитель государственной печати.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Хазиначи</h3><p class="glossary-def">Казначей, отвечавший за хранение казны.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Кази</h3><p class="glossary-def">Судья, действовавший на основе норм шариата.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Кази-калян</h3><p class="glossary-def">Главный судья столицы Бухары, которому подчинялись кази провинций.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Кази-аскар</h3><p class="glossary-def">Военный судья.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Шейх-уль-ислам</h3><p class="glossary-def">Высокопоставленный религиозный деятель, игравший важную роль в общественной и правовой жизни.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Муфтий</h3><p class="glossary-def">Религиозно-правовой авторитет, дававший заключения по вопросам шариата.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Мухтасиб</h3><p class="glossary-def">Должностное лицо, следившее за общественным порядком и соблюдением норм поведения.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Шариат</h3><p class="glossary-def">Система религиозно-правовых норм ислама, на основе которых действовали судьи и религиозные авторитеты.</p></article>
+        <article class="glossary-card"><h3 class="glossary-term">Абдулла-хан II</h3><p class="glossary-def">Правитель Шейбанидов, при котором укрепилось централизованное управление и развилось военное искусство.</p></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Проверьте себя</h2>
+      <div class="check" id="practice">
+        <p style="margin:0; color:rgba(234,240,248,.92)">
+          Выберите правильные определения должностей и понятий.
+        </p>
+        <div class="prac-grid" style="margin-top:12px; display:grid; gap:10px;">
+          <div class="prac-item" data-id="khan">
+            <div class="prac-q"><b>Хан</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="khan">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: вершина власти.</div>
+          </div>
+          <div class="prac-item" data-id="dargoh">
+            <div class="prac-q"><b>Даргох</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="dargoh">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: ханский двор и центральная власть.</div>
+          </div>
+          <div class="prac-item" data-id="divan">
+            <div class="prac-q"><b>Диван</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="divan">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: прежний орган управления.</div>
+          </div>
+          <div class="prac-item" data-id="felt">
+            <div class="prac-q"><b>Белый войлок</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="felt">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: престол и символ власти.</div>
+          </div>
+          <div class="prac-item" data-id="navvab">
+            <div class="prac-q"><b>Навваб / кальга / младший хан</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="navvab">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: вопрос наследования.</div>
+          </div>
+          <div class="prac-item" data-id="nakib">
+            <div class="prac-q"><b>Накиб</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="nakib">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: советник по политике.</div>
+          </div>
+          <div class="prac-item" data-id="atalyk">
+            <div class="prac-q"><b>Аталык</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="atalyk">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: воспитание наследников.</div>
+          </div>
+          <div class="prac-item" data-id="parvanachi">
+            <div class="prac-q"><b>Парваначи</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="parvanachi">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: указы и распоряжения.</div>
+          </div>
+          <div class="prac-item" data-id="dodhoh">
+            <div class="prac-q"><b>Додхох</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="dodhoh">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: жалобы, справедливость и послы.</div>
+          </div>
+          <div class="prac-item" data-id="divanbegi">
+            <div class="prac-q"><b>Диванбеги</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="divanbegi">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: финансы, земля, назначения.</div>
+          </div>
+          <div class="prac-item" data-id="qazi">
+            <div class="prac-q"><b>Кази</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="qazi">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: суд и шариат.</div>
+          </div>
+          <div class="prac-item" data-id="qazikalyan">
+            <div class="prac-q"><b>Кази-калян</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="qazikalyan">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: главный судья столицы.</div>
+          </div>
+          <div class="prac-item" data-id="muhrdor">
+            <div class="prac-q"><b>Мухрдор</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="muhrdor">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: печать государства.</div>
+          </div>
+          <div class="prac-item" data-id="hazina">
+            <div class="prac-q"><b>Хазиначи</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="hazina">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: казна — это деньги государства.</div>
+          </div>
+          <div class="prac-item" data-id="muhtasib">
+            <div class="prac-q"><b>Мухтасиб</b> — …</div>
+            <div class="prac-row">
+              <select class="prac-select" data-key="muhtasib">
+                <option value="">— выбери вариант —</option>
+              </select>
+              <span class="prac-badge" aria-live="polite"></span>
+            </div>
+            <div class="prac-hint">Подсказка: порядок в обществе.</div>
+          </div>
+        </div>
+
+        <div class="prac-actions">
+          <button class="prac-btn" id="btnCheck" type="button">✅ Проверить</button>
+          <button class="prac-btn ghost" id="btnShow" type="button">👀 Показать правильные</button>
+          <button class="prac-btn ghost" id="btnReset" type="button">♻️ Сбросить</button>
+          <span class="prac-score" id="pracScore" style="margin-left:auto; color:rgba(234,240,248,.9);"></span>
+        </div>
+
+        <div class="defs">
+          <div><b>Главная связка:</b> хан → даргох → должности → суд, финансы, двор и армия.</div>
+          <div><b>Не путайте:</b> диванбеги отвечает за финансы и назначения, а кази — за суд по нормам шариата.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="t-title">
+      <span id="tpTitle">Важно</span>
+      <span class="t-badge" id="tpBadge">Термин и определение</span>
+    </div>
+    <p class="t-desc" id="tpDesc"></p>
+    <div class="t-hint" id="tpHint">Наведите на выделение. На телефоне нажмите на него.</div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-text">
+        &copy; 2026 Leader IT — Государственное управление в эпоху Шейбанидов
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== POPUP подсказок для .mark ===== */
+    (function(){
+      const pop = document.getElementById('termPopover');
+      const tpTitle = document.getElementById('tpTitle');
+      const tpDesc  = document.getElementById('tpDesc');
+      const tpBadge = document.getElementById('tpBadge');
+      let hideTimer = null;
+      let lockedByTap = false;
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+      function placePopoverNear(el){
+        const r = el.getBoundingClientRect();
+        const pad = 10;
+        const desiredX = r.left + Math.min(r.width, 140) + 10;
+        const desiredY = r.top + r.height + 10;
+        pop.style.left = clamp(desiredX, pad, window.innerWidth - pop.offsetWidth - pad) + 'px';
+        pop.style.top  = clamp(desiredY, pad, window.innerHeight - pop.offsetHeight - pad) + 'px';
+      }
+      function showFor(el){
+        if (!el) return;
+        tpTitle.textContent = el.getAttribute('data-title') || 'Важно';
+        tpBadge.textContent = 'Термин и определение';
+        tpDesc.textContent  = el.getAttribute('data-desc') || 'Определение не указано.';
+        pop.style.display = 'block';
+        placePopoverNear(el);
+        pop.classList.add('show');
+        pop.setAttribute('aria-hidden', 'false');
+      }
+      function hide(){
+        pop.classList.remove('show');
+        pop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => { if (!pop.classList.contains('show')) pop.style.display = 'none'; }, 140);
+      }
+      function scheduleHide(){
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => { if (!lockedByTap) hide(); }, 120);
+      }
+      document.querySelectorAll('.mark').forEach(el => {
+        el.addEventListener('mouseenter', () => { lockedByTap = false; clearTimeout(hideTimer); showFor(el); });
+        el.addEventListener('mouseleave', () => scheduleHide());
+      });
+      pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+      pop.addEventListener('mouseleave', () => scheduleHide());
+      document.addEventListener('touchstart', (e) => {
+        const t = e.target.closest && e.target.closest('.mark');
+        if (t){
+          if (pop.classList.contains('show')) { lockedByTap = false; hide(); }
+          else { lockedByTap = true; showFor(t); }
+        } else { lockedByTap = false; hide(); }
+      }, {passive:true});
+      window.addEventListener('scroll', () => { lockedByTap = false; hide(); }, {passive:true});
+      window.addEventListener('resize', () => { lockedByTap = false; hide(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape'){ lockedByTap = false; hide(); } });
+    })();
+
+    /* ===== Практикум: ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ ===== */
+    (function(){
+      const LS_KEY = 'practice:sheybanids_government:terms:v1';
+      const CORRECT = {
+        "khan": "khan_a",
+        "dargoh": "dargoh_a",
+        "divan": "divan_a",
+        "felt": "felt_a",
+        "navvab": "navvab_a",
+        "nakib": "nakib_a",
+        "atalyk": "atalyk_a",
+        "parvanachi": "parvanachi_a",
+        "dodhoh": "dodhoh_a",
+        "divanbegi": "divanbegi_a",
+        "qazi": "qazi_a",
+        "qazikalyan": "qazikalyan_a",
+        "muhrdor": "muhrdor_a",
+        "hazina": "hazina_a",
+        "muhtasib": "muhtasib_a"
+};
+      const OPTIONS = {
+        "khan": [
+                {
+                        "id": "khan_a",
+                        "text": "верховный правитель государства Шейбанидов, возглавлявший систему управления"
+                },
+                {
+                        "id": "khan_b",
+                        "text": "начальник ночного дозора"
+                },
+                {
+                        "id": "khan_c",
+                        "text": "хранитель государственной печати"
+                },
+                {
+                        "id": "khan_d",
+                        "text": "военный судья"
+                }
+        ],
+        "dargoh": [
+                {
+                        "id": "dargoh_a",
+                        "text": "высший орган государственного управления, связанный с ханским двором"
+                },
+                {
+                        "id": "dargoh_b",
+                        "text": "область наследника престола"
+                },
+                {
+                        "id": "dargoh_c",
+                        "text": "орган охотничьего хозяйства хана"
+                },
+                {
+                        "id": "dargoh_d",
+                        "text": "судья по нормам шариата"
+                }
+        ],
+        "divan": [
+                {
+                        "id": "divan_a",
+                        "text": "орган управления, утративший часть прежнего значения при усилении служб даргоха"
+                },
+                {
+                        "id": "divan_b",
+                        "text": "обряд возведения правителя на престол"
+                },
+                {
+                        "id": "divan_c",
+                        "text": "казначейская должность"
+                },
+                {
+                        "id": "divan_d",
+                        "text": "дворцовый служащий по трапезам"
+                }
+        ],
+        "felt": [
+                {
+                        "id": "felt_a",
+                        "text": "символический предмет обряда возведения хана на престол"
+                },
+                {
+                        "id": "felt_b",
+                        "text": "письменный указ хана"
+                },
+                {
+                        "id": "felt_c",
+                        "text": "военное снаряжение конницы"
+                },
+                {
+                        "id": "felt_d",
+                        "text": "место для приёма иностранных послов"
+                }
+        ],
+        "navvab": [
+                {
+                        "id": "navvab_a",
+                        "text": "наследник престола или второй по значению представитель правящей династии"
+                },
+                {
+                        "id": "navvab_b",
+                        "text": "главный визирь по финансам"
+                },
+                {
+                        "id": "navvab_c",
+                        "text": "начальник ночного дозора"
+                },
+                {
+                        "id": "navvab_d",
+                        "text": "хранитель ханских лошадей"
+                }
+        ],
+        "nakib": [
+                {
+                        "id": "nakib_a",
+                        "text": "ближайший советник хана по внутренней, внешней и военной политике"
+                },
+                {
+                        "id": "nakib_b",
+                        "text": "судья в войске"
+                },
+                {
+                        "id": "nakib_c",
+                        "text": "служащий, готовивший трапезы"
+                },
+                {
+                        "id": "nakib_d",
+                        "text": "чиновник по приёму иностранных послов"
+                }
+        ],
+        "atalyk": [
+                {
+                        "id": "atalyk_a",
+                        "text": "сановник, отвечавший за воспитание наследников престола"
+                },
+                {
+                        "id": "atalyk_b",
+                        "text": "казначей государства"
+                },
+                {
+                        "id": "atalyk_c",
+                        "text": "писарь официальных документов"
+                },
+                {
+                        "id": "atalyk_d",
+                        "text": "начальник ночного дозора"
+                }
+        ],
+        "parvanachi": [
+                {
+                        "id": "parvanachi_a",
+                        "text": "должностное лицо, передававшее указы хана; во время войны могло командовать войсками"
+                },
+                {
+                        "id": "parvanachi_b",
+                        "text": "религиозный авторитет, дававший заключения по шариату"
+                },
+                {
+                        "id": "parvanachi_c",
+                        "text": "хранитель государственной печати"
+                },
+                {
+                        "id": "parvanachi_d",
+                        "text": "служащий, отвечавший за лошадей"
+                }
+        ],
+        "dodhoh": [
+                {
+                        "id": "dodhoh_a",
+                        "text": "сановник, принимавший жалобы и прошения населения, участвовавший в дипломатических церемониях"
+                },
+                {
+                        "id": "dodhoh_b",
+                        "text": "военный судья"
+                },
+                {
+                        "id": "dodhoh_c",
+                        "text": "главный визирь по финансам"
+                },
+                {
+                        "id": "dodhoh_d",
+                        "text": "наследник престола"
+                }
+        ],
+        "divanbegi": [
+                {
+                        "id": "divanbegi_a",
+                        "text": "главный визирь, отвечавший за финансы, налоги, землю, воду и назначения"
+                },
+                {
+                        "id": "divanbegi_b",
+                        "text": "чиновник по безопасности дворца"
+                },
+                {
+                        "id": "divanbegi_c",
+                        "text": "дворцовый служащий по сервировке блюд"
+                },
+                {
+                        "id": "divanbegi_d",
+                        "text": "начальник ночного дозора"
+                }
+        ],
+        "qazi": [
+                {
+                        "id": "qazi_a",
+                        "text": "судья, действовавший на основе норм шариата"
+                },
+                {
+                        "id": "qazi_b",
+                        "text": "хранитель казны"
+                },
+                {
+                        "id": "qazi_c",
+                        "text": "воспитатель наследников"
+                },
+                {
+                        "id": "qazi_d",
+                        "text": "чиновник охотничьего хозяйства"
+                }
+        ],
+        "qazikalyan": [
+                {
+                        "id": "qazikalyan_a",
+                        "text": "главный судья Бухары, которому подчинялись кази провинций"
+                },
+                {
+                        "id": "qazikalyan_b",
+                        "text": "военный командир конницы"
+                },
+                {
+                        "id": "qazikalyan_c",
+                        "text": "чиновник, отвечавший за посольства"
+                },
+                {
+                        "id": "qazikalyan_d",
+                        "text": "хранитель печати"
+                }
+        ],
+        "muhrdor": [
+                {
+                        "id": "muhrdor_a",
+                        "text": "хранитель государственной печати"
+                },
+                {
+                        "id": "muhrdor_b",
+                        "text": "главный судья Бухары"
+                },
+                {
+                        "id": "muhrdor_c",
+                        "text": "религиозный деятель высшего ранга"
+                },
+                {
+                        "id": "muhrdor_d",
+                        "text": "служащий по приготовлению трапез"
+                }
+        ],
+        "hazina": [
+                {
+                        "id": "hazina_a",
+                        "text": "казначей, отвечавший за хранение казны"
+                },
+                {
+                        "id": "hazina_b",
+                        "text": "военный судья"
+                },
+                {
+                        "id": "hazina_c",
+                        "text": "начальник ночного дозора"
+                },
+                {
+                        "id": "hazina_d",
+                        "text": "наследник престола"
+                }
+        ],
+        "muhtasib": [
+                {
+                        "id": "muhtasib_a",
+                        "text": "должностное лицо, следившее за общественным порядком и соблюдением норм поведения"
+                },
+                {
+                        "id": "muhtasib_b",
+                        "text": "главный визирь по налогам"
+                },
+                {
+                        "id": "muhtasib_c",
+                        "text": "чиновник по ханским лошадям"
+                },
+                {
+                        "id": "muhtasib_d",
+                        "text": "писарь официальных документов"
+                }
+        ]
+};
+      const wrap = document.getElementById('practice');
+      if (!wrap) return;
+      const selects = Array.from(wrap.querySelectorAll('.prac-select'));
+      const scoreEl = document.getElementById('pracScore');
+      const btnCheck = document.getElementById('btnCheck');
+      const btnShow  = document.getElementById('btnShow');
+      const btnReset = document.getElementById('btnReset');
+      function shuffle(arr){
+        const a = arr.slice();
+        for (let i=a.length-1; i>0; i--){
+          const j = Math.floor(Math.random()*(i+1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function buildOptions(){
+        selects.forEach(sel => {
+          const key = sel.dataset.key;
+          const list = shuffle(OPTIONS[key] || []);
+          sel.querySelectorAll('option:not(:first-child)').forEach(o => o.remove());
+          list.forEach(opt => {
+            const o = document.createElement('option');
+            o.value = opt.id;
+            o.textContent = opt.text;
+            sel.appendChild(o);
+          });
+        });
+      }
+      function setState(itemEl, state, badgeText){
+        itemEl.classList.remove('prac-ok','prac-bad');
+        if (state === 'ok') itemEl.classList.add('prac-ok');
+        if (state === 'bad') itemEl.classList.add('prac-bad');
+        const badge = itemEl.querySelector('.prac-badge');
+        if (badge) badge.textContent = badgeText || '';
+      }
+      function load(){
+        try{
+          const raw = localStorage.getItem(LS_KEY);
+          if(!raw) return;
+          const data = JSON.parse(raw);
+          selects.forEach(sel => {
+            const key = sel.dataset.key;
+            if (data[key]) sel.value = data[key];
+          });
+        }catch(e){}
+      }
+      function save(){
+        const data = {};
+        selects.forEach(sel => data[sel.dataset.key] = sel.value || '');
+        try{ localStorage.setItem(LS_KEY, JSON.stringify(data)); }catch(e){}
+      }
+      function checkAll(){
+        let okCount = 0;
+        selects.forEach(sel => {
+          const item = sel.closest('.prac-item');
+          const key = sel.dataset.key;
+          const val = sel.value;
+          if (!val){ setState(item, 'bad', '❗ выбери'); return; }
+          if (val === CORRECT[key]){ okCount++; setState(item, 'ok', '✅ верно'); }
+          else { setState(item, 'bad', '❌ нет'); }
+        });
+        scoreEl.textContent = `Результат: ${okCount} / ${selects.length}`;
+        save();
+      }
+      function showCorrect(){
+        selects.forEach(sel => { const key = sel.dataset.key; sel.value = CORRECT[key]; });
+        checkAll();
+      }
+      function resetAll(){
+        selects.forEach(sel => sel.value = '');
+        wrap.querySelectorAll('.prac-item').forEach(item => setState(item, '', ''));
+        scoreEl.textContent = '';
+        try{ localStorage.removeItem(LS_KEY); }catch(e){}
+        buildOptions();
+      }
+      btnCheck.addEventListener('click', checkAll);
+      btnShow.addEventListener('click', showCorrect);
+      btnReset.addEventListener('click', resetAll);
+      selects.forEach(sel => sel.addEventListener('change', () => save()));
+      buildOptions();
+      load();
+    })();
+  </script>
+</body>
+</html>
